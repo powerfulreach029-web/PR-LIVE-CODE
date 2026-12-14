@@ -8,6 +8,7 @@ import {
   Settings,
   Snowflake,
 } from 'lucide-react';
+import { PWAInstallButton } from './PWAInstallButton';
 
 interface HeaderProps {
   onOpenProjects: () => void;
@@ -97,7 +98,7 @@ export const Header: React.FC<HeaderProps> = ({
         </button>
       </nav>
 
-      {/* Zone 3: 1 primary action (with compact settings access on narrow mobile) */}
+      {/* Zone 3: Primary action + PWA Install button when available */}
       <div className="flex items-center gap-2 shrink-0">
         <button
           onClick={onOpenSettings}
@@ -106,6 +107,7 @@ export const Header: React.FC<HeaderProps> = ({
         >
           <Settings className="w-4 h-4" />
         </button>
+        <PWAInstallButton />
         <button
           onClick={onOpenExport}
           className="px-3.5 py-1.5 text-xs font-semibold text-white bg-[var(--accent)] rounded-lg hover:bg-[var(--accent-hover)] transition-colors shadow-sm whitespace-nowrap shrink-0 flex items-center gap-1.5"

@@ -23,6 +23,7 @@ import { ExportModal } from './components/ExportModal';
 import { ShortcutsModal } from './components/ShortcutsModal';
 import { SettingsModal } from './components/SettingsModal';
 import { SnowfallOverlay, ChristmasGarland } from './components/ChristmasDecor';
+import { OfflineIndicator } from './components/OfflineIndicator';
 
 const STORAGE_PROJECTS_KEY = 'livecode_studio_projects_v1';
 const STORAGE_CURRENT_KEY = 'livecode_studio_current_id_v1';
@@ -99,6 +100,15 @@ export default function App() {
     root.setAttribute('data-theme', themeSettings.mode);
     root.setAttribute('data-accent', themeSettings.accent);
     root.setAttribute('data-christmas', String(themeSettings.christmasMode));
+
+    const themeColorMeta = document.querySelector('meta[name="theme-color"]');
+    if (themeColorMeta) {
+      themeColorMeta.setAttribute(
+        'content',
+        themeSettings.mode === 'light' ? '#ffffff' : '#0b0f19'
+      );
+    }
+
     try {
       localStorage.setItem(STORAGE_THEME_KEY, JSON.stringify(themeSettings));
     } catch {
@@ -596,6 +606,8 @@ export default function App() {
         settings={themeSettings}
         onUpdateSettings={setThemeSettings}
       />
+
+      <OfflineIndicator />
     </div>
   );
 }

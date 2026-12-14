@@ -1,5 +1,6 @@
 import React from 'react';
 import { AppThemeSettings, AccentColor, ThemeMode } from '../types';
+import { usePWAInstall, useOnlineStatus } from '../hooks/usePWAInstall';
 import {
   X,
   Settings,
@@ -10,6 +11,10 @@ import {
   Check,
   Trees,
   RotateCcw,
+  MonitorDown,
+  Wifi,
+  WifiOff,
+  CheckCircle2,
 } from 'lucide-react';
 
 interface SettingsModalProps {
@@ -38,6 +43,9 @@ export const SettingsModal: React.FC<SettingsModalProps> = ({
   settings,
   onUpdateSettings,
 }) => {
+  const { isInstallable, isInstalled, isIOS, install } = usePWAInstall();
+  const isOnline = useOnlineStatus();
+
   if (!isOpen) return null;
 
   const setMode = (mode: ThemeMode) => {
@@ -275,6 +283,69 @@ export const SettingsModal: React.FC<SettingsModalProps> = ({
                 </div>
               </div>
             )}
+          </div>
+
+          {/* 4. Native Installation & Offline Readiness */}
+          <div className="space-y-3 pt-2 border-t border-[var(--border-color)]">
+            <h3 className="font-semibold text-[var(--text-secondary)] text-xs tracking-wide uppercase">
+              Application Native & Mode Hors Ligne
+            </h3>
+
+            <div className="p-3.5 rounded-xl bg-[var(--bg-surface)] border border-[var(--border-color)] space-y-3">
+              <div className="flex items-center justify-between gap-3">
+                <div className="flex items-center gap-2.5">
+                  <div className="w-8 h-8 rounded-lg bg-[var(--bg-elevated)] border border-[var(--border-color)] flex items-center justify-center text-[var(--accent-text)] shrink-0">
+                    {isOnline ? (
+                      <Wifi className="w-4 h-4 text-emerald-500" />
+                    ) : (
+                      <WifiOff className="w-4 h-4 text-amber-500" />
+                    )}
+                  </div>
+                  <div>
+                    <div className="font-semibold text-xs text-[var(--text-primary)]">
+                      {isInstalled
+                        ? 'Application installée sur cet appareil'
+                        : 'Utilisable sans connexion internet'}
+                    </div>
+                    <div className="text-[11px] text-[var(--text-secondary)] mt-0.5">
+                      {isOnline
+                        ? 'Service Worker actif · Ressources mises en cache pour le hors-ligne'
+                        : 'Mode hors ligne actif · Vos projets locaux restent disponibles'}
+                    </div>
+                  </div>
+                </div>
+
+                {isInstalled ? (
+                  <span className="inline-flex items-center gap-1 text-[11px] font-medium text-emerald-500 shrink-0">
+                    <CheckCircle2 className="w-3.5 h-3.5" />
+                    <span>Installée</span>
+                  </span>
+                ) : isInstallable ? (
+                  <button
+                    onClick={install}
+                    className="px-3 py-1.5 bg-[var(--accent)] hover:bg-[var(--accent-hover)] text-white rounded-lg font-medium text-xs transition flex items-center gap-1.5 shrink-0 shadow-sm"
+                  >
+                    <MonitorDown className="w-3.5 h-3.5" />
+                    <span>Installer l'app</span>
+                  </button>
+                ) : null}
+              </div>
+
+              {!isInstalled && !isInstallable && (
+                <div className="pt-2 border-t border-[var(--border-color)] text-[11px] text-[var(--text-secondary)] leading-relaxed">
+                  {isIOS ? (
+                    <span>
+                      Sur Safari iOS : touchez <strong className="text-[var(--text-primary)]">Partager</strong> puis{' '}
+                      <strong className="text-[var(--text-primary)]">Sur l'écran d'accueil</strong> pour installer l'application.
+                    </span>
+                  ) : (
+                    <span>
+                      Dans Chrome ou Edge : cliquez sur l'icône d'installation dans la barre d'adresse (ou ouvrez le menu <strong className="text-[var(--text-primary)]">⋮ → Installer LiveCode Studio</strong>). Si l'app est ouverte dans un aperçu intégré, ouvrez-la d'abord dans un onglet dédié.
+                    </span>
+                  )}
+                </div>
+              )}
+            </div>
           </div>
         </div>
 

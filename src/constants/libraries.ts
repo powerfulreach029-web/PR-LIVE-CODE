@@ -1,0 +1,68 @@
+import { ExternalLibrary } from '../types';
+
+export const POPULAR_LIBRARIES: ExternalLibrary[] = [
+  {
+    id: 'tailwind',
+    name: 'Tailwind CSS (Play CDN)',
+    category: 'js',
+    url: 'https://cdn.tailwindcss.com',
+    description: 'Framework CSS utilitaire complet pour styliser rapidement sans quitter le HTML',
+    enabled: true,
+  },
+  {
+    id: 'lucide',
+    name: 'Lucide Icons',
+    category: 'js',
+    url: 'https://unpkg.com/lucide@latest',
+    description: 'Plus de 1000 icônes vectorielles épurées et modernes (lucide.createIcons())',
+    enabled: true,
+  },
+  {
+    id: 'canvas-confetti',
+    name: 'Canvas Confetti',
+    category: 'js',
+    url: 'https://cdn.jsdelivr.net/npm/canvas-confetti@1.9.3/dist/confetti.browser.min.js',
+    description: 'Animations d’effets de confettis fluides et spectaculaires',
+    enabled: false,
+  },
+  {
+    id: 'chartjs',
+    name: 'Chart.js',
+    category: 'js',
+    url: 'https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js',
+    description: 'Graphiques interactifs et responsives en HTML5 Canvas',
+    enabled: false,
+  },
+  {
+    id: 'threejs',
+    name: 'Three.js',
+    category: 'js',
+    url: 'https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js',
+    description: 'Moteur 3D WebGL complet pour rendu et scènes tridimensionnelles',
+    enabled: false,
+  },
+  {
+    id: 'gsap',
+    name: 'GSAP (GreenSock)',
+    category: 'js',
+    url: 'https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js',
+    description: 'Standard de l’industrie pour les animations web ultra-fluides',
+    enabled: false,
+  },
+  {
+    id: 'fontawesome',
+    name: 'Font Awesome 6',
+    category: 'css',
+    url: 'https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css',
+    description: 'Ensemble complet d’icônes vectorielles pour interfaces',
+    enabled: false,
+  },
+  {
+    id: 'animate-css',
+    name: 'Animate.css',
+    category: 'css',
+    url: 'https://cdnjs.cloudflare.com/ajax/libs/animate.css/4.1.1/animate.min.css',
+    description: 'Bibliothèque d’animations CSS prêtes à l’emploi',
+    enabled: false,
+  },
+];

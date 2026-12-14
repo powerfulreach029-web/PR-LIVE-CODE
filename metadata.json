@@ -1,0 +1,6 @@
+{
+  "name": "LiveCode Studio",
+  "description": "Éditeur de code web en ligne avec rendu en temps réel, coloration syntaxique, console intégrée et gestionnaire de projets.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
